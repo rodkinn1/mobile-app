@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DealDay</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="hero-card">
+        <div class="hero-top">
+          <div>
+            <p class="eyebrow">Today’s picks</p>
+            <h1>DealDay</h1>
+            <p class="hero-copy">
+              Your restaurant deals for the day, saved in a clean and fast flow.
+            </p>
+          </div>
+          <div id="today-pill" class="date-pill"></div>
+        </div>
+        <section id="favorites-section" class="favorites-section" hidden>
+          <p class="mini-heading">★ Favorites</p>
+          <div id="favorite-deals" class="today-deals"></div>
+        </section>
+        <div id="home-day-filter" class="day-filter"></div>
+        <p id="day-heading" class="mini-heading">Today</p>
+        <div id="today-deals" class="today-deals"></div>
+      </header>
+
+      <main class="content-stack">
+        <section id="home-view" class="view active">
+          <div class="card">
+            <div class="section-heading">
+              <h2>Today’s overview</h2>
+              <p>A quick snapshot of your saved deals for the day.</p>
+            </div>
+            <div class="overview-grid">
+              <div class="overview-card">
+                <span class="overview-label">Today</span>
+                <strong id="overview-day">—</strong>
+              </div>
+              <div class="overview-card">
+                <span class="overview-label">Saved</span>
+                <strong id="overview-count">0</strong>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="add-view" class="view">
+          <div class="card">
+            <div class="section-heading">
+              <h2>Add a deal</h2>
+              <p>Choose from curated options instead of entering everything by hand.</p>
+            </div>
+
+            <form id="deal-form" class="form-grid">
+              <label class="field">
+                <span>Restaurant</span>
+                <input id="restaurant" list="restaurant-options" placeholder="Choose or type a restaurant" required />
+                <datalist id="restaurant-options">
+                  <option value="Moe's Tacos"></option>
+                  <option value="Brew House"></option>
+                  <option value="Sushi Spot"></option>
+                  <option value="Pizza Alley"></option>
+                  <option value="Garden Grill"></option>
+                </datalist>
+              </label>
+
+              <label class="field">
+                <span>Day of week</span>
+                <select id="day" required>
+                  <option value="Monday">Monday</option>
+                  <option value="Tuesday">Tuesday</option>
+                  <option value="Wednesday">Wednesday</option>
+                  <option value="Thursday">Thursday</option>
+                  <option value="Friday">Friday</option>
+                  <option value="Saturday">Saturday</option>
+                  <option value="Sunday">Sunday</option>
+                </select>
+              </label>
+
+              <label class="field">
+                <span>Deal type</span>
+                <select id="deal-type" required>
+                  <option value="BOGO">BOGO</option>
+                  <option value="50% off">50% off</option>
+                  <option value="Half off apps">Half off apps</option>
+                  <option value="Happy hour special">Happy hour special</option>
+                  <option value="Free dessert">Free dessert</option>
+                </select>
+              </label>
+
+              <div class="field">
+                <span>Deal tags</span>
+                <div id="tag-picker" class="chip-row" role="group" aria-label="Deal tags"></div>
+              </div>
+
+              <div class="field checkbox-row">
+                <label><input type="checkbox" id="limited-time" /> Limited time</label>
+                <label><input type="checkbox" id="takeout" /> Takeout friendly</label>
+              </div>
+
+              <label class="field">
+                <span>Notes</span>
+                <textarea id="notes" rows="3" placeholder="Optional note"></textarea>
+              </label>
+
+              <button type="submit" class="primary-btn">Save deal</button>
+            </form>
+          </div>
+        </section>
+
+        <section id="archive-view" class="view">
+          <div class="card">
+            <div class="section-heading">
+              <h2>Saved deals</h2>
+              <p>Search, sort, and browse your archive by day.</p>
+            </div>
+
+            <div class="archive-controls">
+              <input id="search-input" placeholder="Search restaurants or deals" />
+              <select id="sort-select">
+                <option value="recent">Most recent</option>
+                <option value="day">Day of week</option>
+                <option value="restaurant">Restaurant</option>
+              </select>
+            </div>
+
+            <div id="day-filter" class="day-filter"></div>
+            <div id="deals-list" class="deals-list"></div>
+          </div>
+        </section>
+      </main>
+
+      <nav class="tab-nav" aria-label="Primary">
+        <button class="tab-btn active" data-view="home">
+          <span class="tab-icon" aria-hidden="true">🏠</span>
+          <span class="tab-label">Home</span>
+        </button>
+        <button class="tab-btn" data-view="add">
+          <span class="tab-icon" aria-hidden="true">＋</span>
+          <span class="tab-label">Add</span>
+        </button>
+        <button class="tab-btn" data-view="archive">
+          <span class="tab-icon" aria-hidden="true">🗂️</span>
+          <span class="tab-label">Archive</span>
+        </button>
+      </nav>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
